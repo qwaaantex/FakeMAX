@@ -1,4 +1,4 @@
-package com.qwx.MaxFake.Widgets
+package com.qwx.MaxFake.Widgets.Home
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.PaddingValues
@@ -12,18 +12,20 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import com.qwx.MaxFake.Data.ViewModels.Parameters
 import kotlinx.coroutines.launch
 import ru.oneme.app.MainActivity
 import ru.oneme.app.R
 
 @Composable
-fun HomeImage(snackbarHostState: SnackbarHostState, activity: MainActivity, paddingValues: PaddingValues) {
+fun HomeImage(snackbarHostState: SnackbarHostState, activity: MainActivity, paddingValues: PaddingValues, viewModel: Parameters) {
     val coroutine = rememberCoroutineScope()
     LaunchedEffect(snackbarHostState) {
         coroutine.launch {
+            val params = viewModel.getParams()
             val result = snackbarHostState.showSnackbar(
-                snackbarHostState.currentSnackbarData?.visuals?.message ?:
-                "Ошибка подключения, повторите попытку позже.")
+                params?.message ?: "Ошибка подключения, повторите попытку позже."
+            )
                 when (result) {
                     SnackbarResult.Dismissed -> activity.finish()
                     SnackbarResult.ActionPerformed -> activity.finish()

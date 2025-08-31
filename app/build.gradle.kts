@@ -2,17 +2,18 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
     namespace = "ru.oneme.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "ru.oneme.app"
         minSdk = 24
-        targetSdk = 35
-        versionCode = 10000
+        targetSdk = 36
+        versionCode = 100000
         versionName = "25.8.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -40,6 +41,8 @@ android {
 }
 
 dependencies {
+    implementation (libs.androidx.navigation.compose)
+    implementation (libs.androidx.serialization)
     implementation(libs.accompanist.systemuicontroller)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
